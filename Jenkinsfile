@@ -5,9 +5,14 @@ pipeline {
       steps { echo 'building the application...' }
     }
     stage('Test') {
-      steps { echo 'testing the application...'
-            error("Forcing failure in test stage") // Triggers failure
-            }
+      when {
+        expression {
+          env.BRANCH_NAME == 'dev'
+        }
+      }
+      steps {
+        echo 'testing the application...'
+      }
     }
     stage('Deploy') {
       steps { echo 'deploying the application...' }
